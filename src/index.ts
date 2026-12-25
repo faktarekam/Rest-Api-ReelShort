@@ -77,7 +77,23 @@ async function createApp() {
       },
     },
   };
-  app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
+
+  const CSS_URL =
+  'https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.11.0/swagger-ui.min.css';
+
+  app.use(
+    '/docs',
+    swaggerUi.serve,
+    swaggerUi.setup(swaggerSpec, {
+      customCssUrl: CSS_URL,
+      customJs: [
+        'https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.11.0/swagger-ui-bundle.js',
+        'https://cdnjs.cloudflare.com/ajax/libs/swagger-ui/5.11.0/swagger-ui-standalone-preset.js',
+      ],
+    })
+  );
+
+  // app.use('/docs', swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
   const router = createRouter(client);
   app.use('/api/v1/reelshort', router);
